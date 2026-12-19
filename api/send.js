@@ -20,7 +20,6 @@ module.exports = async function handler(req, res) {
 
   try {
     const { type, chat_ids, text, caption, photo } = req.body || {};
-
     if (!Array.isArray(chat_ids) || chat_ids.length === 0) {
       return res.status(400).json({ ok: false, error: "chat_ids required" });
     }
@@ -41,8 +40,8 @@ module.exports = async function handler(req, res) {
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: body.toString()
         });
-        const d = await r.json().catch(() => ({ ok: false }));
-        results.push({ chat_id: chatId, ok: !!d.ok, desc: d.description || "" });
+        const d = await r.json().catch(() => ({ ok: false, description: "Invalid JSON" }));
+        results.push({ chat_id: chatId, ok: !!d.ok, description: d.description || "" });
       } else if (type === "photo") {
         if (!photo) {
           results.push({ chat_id: chatId, ok: false, error: "photo missing" });
@@ -61,8 +60,8 @@ module.exports = async function handler(req, res) {
           method: "POST",
           body: fd
         });
-        const d = await r.json().catch(() => ({ ok: false }));
-        results.push({ chat_id: chatId, ok: !!d.ok, desc: d.description || "" });
+        const d = await r.json().catch(() => ({ ok: false, description: "Invalid JSON" }));
+        results.push({ chat_id: chatId, ok: !!d.ok, description: d.description || "" });
       }
     }
 
