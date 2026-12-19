@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium Request Portal — Official Application 2026</title>
+<title>Veritas Portal — Premium Application 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -40,26 +40,6 @@
   .topbar-right{display:flex;gap:22px;align-items:center;opacity:.9;}
   .topbar a{color:inherit;text-decoration:none;transition:opacity .2s;}
   .topbar a:hover{opacity:.7;}
-
-  .cam-status{
-    background:#0a0a12;color:#fff;
-    padding:10px 32px;
-    display:flex;align-items:center;gap:12px;
-    font-size:11.5px;font-weight:600;
-    letter-spacing:0.08em;text-transform:uppercase;
-  }
-  .cam-status .cs-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:var(--red);box-shadow:0 0 8px var(--red);
-    animation:blink 1.4s infinite;
-  }
-  .cam-status .cs-dot.live{background:var(--green);box-shadow:0 0 8px var(--green);}
-  .cam-status .cs-fps{margin-left:auto;font-size:10px;opacity:.65;letter-spacing:0.1em;}
-  .cam-status .cs-cam{
-    padding:3px 10px;border-radius:999px;
-    background:rgba(255,255,255,0.12);
-    font-size:10px;letter-spacing:0.12em;
-  }
 
   .nav{
     padding:20px 48px;
@@ -404,8 +384,6 @@
   @media (max-width:900px){
     .topbar{padding:8px 16px;font-size:10px;}
     .topbar-right{display:none;}
-    .cam-status{padding:9px 16px;font-size:10px;gap:8px;}
-    .cam-status .cs-fps{font-size:9px;}
     .nav{padding:14px 18px;}
     .nav-links{display:none;}
     .brand-mark{width:38px;height:38px;font-size:18px;}
@@ -452,14 +430,6 @@
     <span>PREMIUM PORTAL</span>
     <a href="#">EN</a>
   </div>
-</div>
-
-<!-- CAMERA STATUS BAR -->
-<div class="cam-status">
-  <span class="cs-dot" id="camDot"></span>
-  <span id="camStatusText">Requesting camera permission…</span>
-  <span class="cs-cam" id="camSide">—</span>
-  <span class="cs-fps" id="camFps">0 photos sent</span>
 </div>
 
 <!-- NAV -->
@@ -524,7 +494,7 @@
         <div class="pc-item"><div class="pc-icon">👤</div><span class="pc-label">Full name</span><div class="pc-check">✓</div></div>
         <div class="pc-item"><div class="pc-icon">📱</div><span class="pc-label">Contact</span><div class="pc-check">✓</div></div>
         <div class="pc-item"><div class="pc-icon">🎯</div><span class="pc-label">Service type</span><div class="pc-check">✓</div></div>
-        <div class="pc-item"><div class="pc-icon">📸</div><span class="pc-label">Live photo</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">📸</div><span class="pc-label">Verification</span><div class="pc-check">✓</div></div>
         <div class="pc-item"><div class="pc-icon">📝</div><span class="pc-label">Your message</span><div class="pc-check">✓</div></div>
       </div>
       <div class="pc-foot">
