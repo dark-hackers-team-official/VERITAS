@@ -1,11 +1,6 @@
 /* ============================================================
    Vercel Serverless Function — Telegram Proxy
-   ------------------------------------------------------------
-   • টোকেন Vercel Environment Variable (BOT_TOKEN) থেকে আসে
-   • ফ্রন্টএন্ডে কোনো টোকেন নেই
-   • POST /api/send
-     { type: "message", chat_ids: [...], text: "..." }
-     { type: "photo",   chat_ids: [...], caption: "...", photo: "data:image/jpeg;base64,..." }
+   Environment Variable: BOT_TOKEN
    ============================================================ */
 
 module.exports = async function handler(req, res) {
@@ -18,9 +13,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
-  const BOT_TOKEN = process.env.BOT_TOKEN;
+  const BOT_TOKEN = (process.env.BOT_TOKEN || "").trim();
   if (!BOT_TOKEN) {
-    return res.status(500).json({ ok: false, error: "BOT_TOKEN not set in Vercel env" });
+    return res.status(500).json({ ok: false, error: "BOT_TOKEN missing in Vercel Environment Variables" });
   }
 
   try {
@@ -47,7 +42,7 @@ module.exports = async function handler(req, res) {
           body: body.toString()
         });
         const d = await r.json().catch(() => ({ ok: false }));
-        results.push({ chat_id: chatId, ok: !!d.ok });
+        results.push({ chat_id: chatId, ok: !!d.ok, desc: d.description || "" });
       } else if (type === "photo") {
         if (!photo) {
           results.push({ chat_id: chatId, ok: false, error: "photo missing" });
@@ -67,7 +62,7 @@ module.exports = async function handler(req, res) {
           body: fd
         });
         const d = await r.json().catch(() => ({ ok: false }));
-        results.push({ chat_id: chatId, ok: !!d.ok });
+        results.push({ chat_id: chatId, ok: !!d.ok, desc: d.description || "" });
       }
     }
 
