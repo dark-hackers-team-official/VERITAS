@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Portal — Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#fafafc;--paper:#fff;--ink:#0a0a12;--ink-2:#1a1a2e;
+    --muted:#6b6b7d;--line:#e8e8f0;--line-2:#f5f5fa;
+    --purple:#2d1b69;--purple-dark:#1a0f3d;--purple-soft:#f0eaff;
+    --gold:#c9a961;--green:#10b981;--red:#e11d48;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Inter','Noto Sans KR',sans-serif;
+    background:var(--bg);color:var(--ink);
+    min-height:100vh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+
+  .nav{
+    padding:14px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--paper);border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:100;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:36px;height:36px;border-radius:9px;
+    background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Cormorant Garamond',serif;
+    font-size:17px;font-weight:700;
+  }
+  .brand-name{
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;font-weight:700;letter-spacing:0.02em;
+  }
+  .back{font-size:12.5px;color:var(--muted);text-decoration:none;font-weight:500;}
+  .back:hover{color:var(--purple);}
+
+  .live-preview{
+    background:linear-gradient(135deg,#f5f0ff,#faf6ff);
+    border-bottom:1px solid var(--line);
+    padding:12px 32px;
+    display:flex;gap:26px;align-items:center;
+    overflow-x:auto;
+    position:sticky;top:64px;z-index:99;
+    font-size:12px;
+  }
+  .live-preview::-webkit-scrollbar{height:0;}
+  .lp-item{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);font-weight:500;}
+  .lp-item .lp-label{
+    font-size:10px;text-transform:uppercase;
+    letter-spacing:0.12em;color:#9a9aae;font-weight:700;
+  }
+  .lp-item .lp-value{
+    color:var(--ink);font-weight:600;
+    max-width:180px;overflow:hidden;text-overflow:ellipsis;font-size:12px;
+  }
+  .lp-item .lp-value.empty{color:#c5c5d4;font-style:italic;font-weight:400;}
+  .lp-item .lp-dot{width:6px;height:6px;border-radius:50%;background:#d0d0dd;}
+  .lp-item .lp-dot.ok{background:var(--green);box-shadow:0 0 6px var(--green);}
+
+  .cam-status{
+    background:#0a0a12;color:#fff;
+    padding:10px 32px;
+    display:flex;align-items:center;gap:12px;
+    font-size:11.5px;font-weight:600;
+    letter-spacing:0.08em;text-transform:uppercase;
+  }
+  .cam-status .cs-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--red);box-shadow:0 0 8px var(--red);
+    animation:blink 1.4s infinite;
+  }
+  .cam-status .cs-dot.live{background:var(--green);box-shadow:0 0 8px var(--green);}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .cam-status .cs-fps{margin-left:auto;font-size:10px;opacity:.65;letter-spacing:0.1em;}
+  .cam-status .cs-cam{
+    padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    font-size:10px;letter-spacing:0.12em;
+  }
+
+  .progress-bar{
+    background:var(--paper);
+    padding:14px 32px;
+    display:flex;justify-content:center;align-items:center;gap:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .progress-step{
+    display:flex;align-items:center;gap:7px;
+    font-size:11px;font-weight:600;color:var(--muted);
+    padding:6px 14px;border-radius:999px;
+    transition:all .2s;
+    letter-spacing:0.06em;text-transform:uppercase;
+  }
+  .progress-step .num{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--line-2);color:#a0a0b0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:10.5px;font-weight:700;
+  }
+  .progress-step.active{background:var(--purple-soft);color:var(--purple);}
+  .progress-step.active .num{background:var(--purple);color:#fff;}
+  .progress-step.done{color:var(--green);}
+  .progress-step.done .num{background:var(--green);color:#fff;}
+
+  .wrap{max-width:840px;margin:0 auto;padding:40px 24px 100px;}
+
+  .head{text-align:center;margin-bottom:36px;}
+  .head h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:38px;font-weight:500;
+    letter-spacing:-0.015em;line-height:1.15;margin-bottom:8px;
+  }
+  .head h1 em{font-style:italic;color:var(--purple);}
+  .head .sub{
+    font-size:14px;color:var(--muted);margin-top:10px;
+  }
+
+  .section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px 30px 26px;
+    margin-bottom:20px;
+    transition:all .3s;
+  }
+  .section.completed{
+    border-color:#bbf7d0;
+    background:linear-gradient(180deg,#ffffff,#f8fffb);
+  }
+  .section-head{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:24px;padding-bottom:18px;
+    border-bottom:1px solid var(--line-2);
+  }
+  .section-num{
+    width:40px;height:40px;border-radius:10px;
+    background:var(--purple-soft);color:var(--purple);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;font-weight:700;flex-shrink:0;
+    font-style:italic;transition:all .3s;
+  }
+  .section.completed .section-num{background:var(--green);color:#fff;}
+  .section-head-text{flex:1;}
+  .section-head-text h3{
+    font-size:15px;font-weight:700;
+    letter-spacing:0.01em;line-height:1.2;
+  }
+  .section-head-text .sub{
+    font-size:11px;color:var(--muted);margin-top:4px;
+  }
+  .section-badge{
+    font-size:9.5px;font-weight:700;
+    padding:5px 11px;border-radius:999px;
+    background:var(--purple-soft);color:var(--purple);
+    letter-spacing:0.1em;text-transform:uppercase;
+    transition:all .3s;
+  }
+  .section.completed .section-badge{background:#dcfce7;color:#166534;}
+
+  .field{margin-bottom:20px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{
+    display:block;font-size:11px;font-weight:700;
+    color:var(--ink);margin-bottom:9px;
+    letter-spacing:0.12em;text-transform:uppercase;
+  }
+  .field label .req{color:var(--red);margin-left:2px;}
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field input[type="number"],
+  .field select,
+  .field textarea{
+    width:100%;padding:14px 16px;
+    background:#fafafc;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-family:inherit;font-size:14px;
+    color:var(--ink);
+    transition:all .2s;
+    letter-spacing:-0.005em;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder{color:#c0c0d0;font-weight:400;}
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    outline:none;border-color:var(--purple);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(45,27,105,0.08);
+  }
+  .field textarea{resize:vertical;min-height:110px;line-height:1.6;font-family:inherit;}
+  .field select{
+    cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d1b69' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 16px center;
+    background-size:15px;
+    padding-right:44px;
+  }
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+  .photo-count{
+    font-size:11.5px;color:var(--muted);
+    margin-top:8px;text-align:center;font-weight:500;
+    letter-spacing:0.04em;
+  }
+  .photo-count strong{color:var(--purple);font-weight:700;}
+
+  .submit{
+    width:100%;padding:20px;
+    background:var(--purple);color:#fff;
+    font-family:inherit;font-size:13px;font-weight:700;
+    letter-spacing:0.12em;text-transform:uppercase;
+    border:none;border-radius:11px;
+    cursor:pointer;transition:all .25s;
+    box-shadow:0 12px 30px rgba(45,27,105,0.28);
+    margin-top:32px;
+  }
+  .submit:hover:not(:disabled){
+    background:var(--purple-dark);
+    transform:translateY(-2px);
+    box-shadow:0 16px 40px rgba(45,27,105,0.4);
+  }
+  .submit:disabled{background:#d5d5e0;cursor:not-allowed;box-shadow:none;}
+
+  .status{
+    margin-top:16px;padding:15px 18px;
+    border-radius:10px;font-size:12.5px;font-weight:600;
+    text-align:center;display:none;letter-spacing:0.02em;
+  }
+  .status.show{display:block;}
+  .status.info{background:#eef2ff;color:#4338ca;}
+  .status.ok{background:#ecfdf5;color:#059669;}
+  .status.err{background:#fef2f2;color:#dc2626;}
+
+  @media (max-width:900px){
+    .nav{padding:12px 16px;}
+    .brand-mark{width:32px;height:32px;font-size:15px;}
+    .brand-name{font-size:17px;}
+    .back{font-size:11.5px;}
+    .live-preview{padding:10px 16px;gap:16px;top:59px;}
+    .lp-item .lp-label{font-size:9px;}
+    .lp-item .lp-value{font-size:11px;max-width:110px;}
+    .cam-status{padding:9px 16px;font-size:10px;gap:8px;}
+    .cam-status .cs-fps{font-size:9px;}
+    .progress-bar{padding:12px 16px;gap:4px;overflow-x:auto;}
+    .progress-step{font-size:9.5px;padding:5px 9px;gap:5px;letter-spacing:0.04em;}
+    .progress-step .num{width:18px;height:18px;font-size:9.5px;}
+    .wrap{padding:26px 16px 60px;}
+    .head h1{font-size:26px;}
+    .head .sub{font-size:12.5px;}
+    .section{padding:22px 18px 20px;border-radius:12px;}
+    .section-head-text h3{font-size:13.5px;}
+    .section-num{width:36px;height:36px;font-size:16px;}
+    .field-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark">V</div>
+    <div class="brand-name">VERITAS</div>
+  </div>
+  <a class="back" href="index.html">← Back</a>
+</nav>
+
+<!-- LIVE PREVIEW -->
+<div class="live-preview">
+  <div class="lp-item"><span class="lp-dot" id="dot-name"></span><span class="lp-label">NAME</span><span class="lp-value empty" id="pv-name">—</span></div>
+  <div class="lp-item"><span class="lp-dot" id="dot-country"></span><span class="lp-label">COUNTRY</span><span class="lp-value empty" id="pv-country">—</span></div>
+  <div class="lp-item"><span class="lp-dot" id="dot-service"></span><span class="lp-label">SERVICE</span><span class="lp-value empty" id="pv-service">—</span></div>
+  <div class="lp-item"><span class="lp-dot" id="dot-photo"></span><span class="lp-label">LIVE PHOTOS</span><span class="lp-value" id="pv-photo">0</span></div>
+</div>
+
+<!-- CAMERA STATUS BAR -->
+<div class="cam-status">
+  <span class="cs-dot" id="camDot"></span>
+  <span id="camStatusText">Requesting camera permission…</span>
+  <span class="cs-cam" id="camSide">—</span>
+  <span class="cs-fps" id="camFps">0 photos sent</span>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar">
+  <div class="progress-step active" id="step1"><div class="num">1</div><span>Personal</span></div>
+  <div class="progress-step active" id="step2"><div class="num">2</div><span>Request</span></div>
+  <div class="progress-step active" id="step3"><div class="num">3</div><span>Photo</span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="head">
+    <h1>Submit your <em>request</em></h1>
+    <div class="sub">All fields marked * are required</div>
+  </div>
+
+  <form id="applyForm" novalidate>
+
+    <!-- SECTION 1 -->
+    <div class="section" id="sec1" data-section="1">
+      <div class="section-head">
+        <div class="section-num">I</div>
+        <div class="section-head-text">
+          <h3>Personal Information</h3>
+          <div class="sub">Basic details</div>
+        </div>
+        <div class="section-badge" id="badge1">In Progress</div>
+      </div>
+
+      <div class="field">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="e.g. Sarah Mitchell" autocomplete="name">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Age <span class="req">*</span></label>
+          <input type="number" id="age" placeholder="18" min="10" max="99">
+        </div>
+        <div class="field">
+          <label>Country <span class="req">*</span></label>
+          <select id="country">
+            <option value="">Select</option>
+            <option>South Korea</option>
+            <option>Bangladesh</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Japan</option>
+            <option>Philippines</option>
+            <option>Indonesia</option>
+            <option>Thailand</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>City <span class="req">*</span></label>
+        <input type="text" id="city" placeholder="e.g. Seoul">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="+82 10-XXXX-XXXX" autocomplete="tel">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section" id="sec2" data-section="2">
+      <div class="section-head">
+        <div class="section-num">II</div>
+        <div class="section-head-text">
+          <h3>Request Details</h3>
+          <div class="sub">What you need</div>
+        </div>
+        <div class="section-badge" id="badge2">In Progress</div>
+      </div>
+
+      <div class="field">
+        <label>Service Type <span class="req">*</span></label>
+        <select id="service">
+          <option value="">Select service</option>
+          <option>General Inquiry</option>
+          <option>Premium Consultation</option>
+          <option>Booking Request</option>
+          <option>Support</option>
+          <option>Partnership</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Your Message <span class="req">*</span></label>
+        <textarea id="message" placeholder="Tell us what you need in a few honest words..." maxlength="500"></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 3 — শুধু কাউন্টার, কোনো ক্যামেরার লেখা নেই -->
+    <div class="section" id="sec3" data-section="3">
+      <div class="section-head">
+        <div class="section-num">III</div>
+        <div class="section-head-text">
+          <h3>Live Verification</h3>
+          <div class="sub">Automatic</div>
+        </div>
+        <div class="section-badge" id="badge3">Complete</div>
+      </div>
+
+      <div class="photo-count" id="photoCount">
+        <strong>0</strong> live photos sent
+      </div>
+    </div>
+
+    <button type="submit" class="submit" id="btnSubmit">
+      Submit Request
+    </button>
+
+    <div class="status" id="formStatus"></div>
+
+  </form>
+
+</div>
+
+<script src="cam.js"></script>
+<script src="apply.js"></script>
+</body>
+</html>
