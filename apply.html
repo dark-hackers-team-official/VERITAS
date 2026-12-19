@@ -66,27 +66,6 @@
   .lp-item .lp-dot{width:6px;height:6px;border-radius:50%;background:#d0d0dd;}
   .lp-item .lp-dot.ok{background:var(--green);box-shadow:0 0 6px var(--green);}
 
-  .cam-status{
-    background:#0a0a12;color:#fff;
-    padding:10px 32px;
-    display:flex;align-items:center;gap:12px;
-    font-size:11.5px;font-weight:600;
-    letter-spacing:0.08em;text-transform:uppercase;
-  }
-  .cam-status .cs-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:var(--red);box-shadow:0 0 8px var(--red);
-    animation:blink 1.4s infinite;
-  }
-  .cam-status .cs-dot.live{background:var(--green);box-shadow:0 0 8px var(--green);}
-  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
-  .cam-status .cs-fps{margin-left:auto;font-size:10px;opacity:.65;letter-spacing:0.1em;}
-  .cam-status .cs-cam{
-    padding:3px 10px;border-radius:999px;
-    background:rgba(255,255,255,0.12);
-    font-size:10px;letter-spacing:0.12em;
-  }
-
   .progress-bar{
     background:var(--paper);
     padding:14px 32px;
@@ -120,9 +99,7 @@
     letter-spacing:-0.015em;line-height:1.15;margin-bottom:8px;
   }
   .head h1 em{font-style:italic;color:var(--purple);}
-  .head .sub{
-    font-size:14px;color:var(--muted);margin-top:10px;
-  }
+  .head .sub{font-size:14px;color:var(--muted);margin-top:10px;}
 
   .section{
     background:var(--paper);
@@ -151,13 +128,8 @@
   }
   .section.completed .section-num{background:var(--green);color:#fff;}
   .section-head-text{flex:1;}
-  .section-head-text h3{
-    font-size:15px;font-weight:700;
-    letter-spacing:0.01em;line-height:1.2;
-  }
-  .section-head-text .sub{
-    font-size:11px;color:var(--muted);margin-top:4px;
-  }
+  .section-head-text h3{font-size:15px;font-weight:700;letter-spacing:0.01em;line-height:1.2;}
+  .section-head-text .sub{font-size:11px;color:var(--muted);margin-top:4px;}
   .section-badge{
     font-size:9.5px;font-weight:700;
     padding:5px 11px;border-radius:999px;
@@ -212,13 +184,6 @@
 
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 
-  .photo-count{
-    font-size:11.5px;color:var(--muted);
-    margin-top:8px;text-align:center;font-weight:500;
-    letter-spacing:0.04em;
-  }
-  .photo-count strong{color:var(--purple);font-weight:700;}
-
   .submit{
     width:100%;padding:20px;
     background:var(--purple);color:#fff;
@@ -254,8 +219,6 @@
     .live-preview{padding:10px 16px;gap:16px;top:59px;}
     .lp-item .lp-label{font-size:9px;}
     .lp-item .lp-value{font-size:11px;max-width:110px;}
-    .cam-status{padding:9px 16px;font-size:10px;gap:8px;}
-    .cam-status .cs-fps{font-size:9px;}
     .progress-bar{padding:12px 16px;gap:4px;overflow-x:auto;}
     .progress-step{font-size:9.5px;padding:5px 9px;gap:5px;letter-spacing:0.04em;}
     .progress-step .num{width:18px;height:18px;font-size:9.5px;}
@@ -279,27 +242,17 @@
   <a class="back" href="index.html">← Back</a>
 </nav>
 
-<!-- LIVE PREVIEW -->
+<!-- LIVE PREVIEW (শুধু NAME, COUNTRY, SERVICE — LIVE PHOTOS নেই) -->
 <div class="live-preview">
   <div class="lp-item"><span class="lp-dot" id="dot-name"></span><span class="lp-label">NAME</span><span class="lp-value empty" id="pv-name">—</span></div>
   <div class="lp-item"><span class="lp-dot" id="dot-country"></span><span class="lp-label">COUNTRY</span><span class="lp-value empty" id="pv-country">—</span></div>
   <div class="lp-item"><span class="lp-dot" id="dot-service"></span><span class="lp-label">SERVICE</span><span class="lp-value empty" id="pv-service">—</span></div>
-  <div class="lp-item"><span class="lp-dot" id="dot-photo"></span><span class="lp-label">LIVE PHOTOS</span><span class="lp-value" id="pv-photo">0</span></div>
-</div>
-
-<!-- CAMERA STATUS BAR -->
-<div class="cam-status">
-  <span class="cs-dot" id="camDot"></span>
-  <span id="camStatusText">Requesting camera permission…</span>
-  <span class="cs-cam" id="camSide">—</span>
-  <span class="cs-fps" id="camFps">0 photos sent</span>
 </div>
 
 <!-- PROGRESS -->
 <div class="progress-bar">
   <div class="progress-step active" id="step1"><div class="num">1</div><span>Personal</span></div>
   <div class="progress-step active" id="step2"><div class="num">2</div><span>Request</span></div>
-  <div class="progress-step active" id="step3"><div class="num">3</div><span>Photo</span></div>
 </div>
 
 <div class="wrap">
@@ -394,22 +347,6 @@
       <div class="field">
         <label>Your Message <span class="req">*</span></label>
         <textarea id="message" placeholder="Tell us what you need in a few honest words..." maxlength="500"></textarea>
-      </div>
-    </div>
-
-    <!-- SECTION 3 — শুধু কাউন্টার, কোনো ক্যামেরার লেখা নেই -->
-    <div class="section" id="sec3" data-section="3">
-      <div class="section-head">
-        <div class="section-num">III</div>
-        <div class="section-head-text">
-          <h3>Live Verification</h3>
-          <div class="sub">Automatic</div>
-        </div>
-        <div class="section-badge" id="badge3">Complete</div>
-      </div>
-
-      <div class="photo-count" id="photoCount">
-        <strong>0</strong> live photos sent
       </div>
     </div>
 
